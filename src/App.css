@@ -1,0 +1,152 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ---------- Sphere demo ---------- */
+
+.sphere-demo-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #0f172a;
+}
+
+.sphere-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sphere-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sphere-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.sphere-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #020617 0%, #020617 30%, #000000 100%);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.65);
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.sphere-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 26px 50px rgba(15, 23, 42, 0.9);
+}
+
+.sphere-svg {
+  overflow: visible;
+  display: block;
+}
+
+/* Rotating group */
+.sphere-rotator {
+  transform-origin: 50% 50%;
+  animation: sphere-spin 18s linear infinite;
+}
+
+.sphere-paused .sphere-rotator {
+  animation-play-state: paused;
+}
+
+/* Dots */
+.sphere-dot {
+  fill: #e0f2fe;
+  opacity: 0.9;
+  transition: r 150ms ease, opacity 150ms ease;
+}
+
+.sphere-dot:hover {
+  r: 4px;
+  opacity: 1;
+}
+
+@keyframes sphere-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Tree demo ---------- */
+
+.tree-link {
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+}
+
+.tree-node-circle {
+  fill: #111827;
+  stroke: #60a5fa;
+  stroke-width: 2;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  animation: tree-pulse 2.4s ease-in-out infinite;
+}
+
+.tree-node:hover .tree-node-circle {
+  fill: #1d4ed8;
+  stroke: #f9fafb;
+}
+
+@keyframes tree-pulse {
+  0% {
+    r: 12px;
+    stroke-opacity: 0.7;
+  }
+  50% {
+    r: 15px;
+    stroke-opacity: 1;
+  }
+  100% {
+    r: 12px;
+    stroke-opacity: 0.7;
+  }
+}
